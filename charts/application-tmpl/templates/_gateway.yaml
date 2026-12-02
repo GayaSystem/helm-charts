@@ -1,0 +1,21 @@
+{{- define "application-tmpl.gateway" -}}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ include "common.names.fullname" . }}-gateway
+  namespace: {{ include "common.names.namespace" . | quote }}
+  labels: {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
+spec:
+  gatewayClassName: {{ include "common.names.fullname" . }}-class
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      {{- if .Values.ingress.hostname }}
+      hostname: {{ .Values.ingress.hostname }}
+      {{- end }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+{{- end -}}

@@ -1,4 +1,8 @@
 {{- define "application-tmpl.app" -}}
 {{ include "helmet.app" . }}
-{{ include "application-tmpl.middleware" . }}
+
+{{ include "application-tmpl.httproute" . }}
+
+{{ include "application-tmpl.gateway" . }}
+
 {{- end }}
