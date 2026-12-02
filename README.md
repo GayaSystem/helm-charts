@@ -33,11 +33,16 @@ touch dev/${app}/values.yaml staging/${app}/values.yaml prod/${app}/values.yaml
 
 ### Préparer Docker
 
+> [!IMPORTANT]
+> À faire une fois !
+
 1. Installer Docker Client
 2. S'identifier sur Docker Hub
 
 ```
-echo $DOCKER_PASS | docker login --password-stdin -u $USER@gayasystem.com dhi.io
+DOCKER_USER=...
+read -s DOCKER_PASS \
+echo $DOCKER_PASS | docker login --password-stdin -u $DOCKER_USER dhi.io
 ```
 
 3. Installer Traefik
@@ -55,21 +60,56 @@ helm upgrade --install reverse-proxy traefik/traefik \
   --set ports.websecure.exposedPort=443
 ```
 
-### Construire l'image à tester
+## Développement
 
-1. Aller dans le projet
-2. Construire l'image
+> [!NOTE]
+> Pour simplifier, ouvrir 2 terminaux :
+> - Un pour compiler le code de l'application (${PROJECT})
+> - Un pour déployer l'application (helm-charts/charts)
+
+### Préparer l'environnement
+
+Executer les commandes suivantes dans les 2 terminaux.
 
 ```
-cd lewindigo
-docker build . -t gayasystem/lewindigo:latest
+read PROJECT
+DOCKER_USER=...
+read -s DOCKER_PASS
 ```
 
-### Déployer localement
+### Construire l'image à tester (Terminal 1)
+
+1. S'identifier sur Docker Hub
 
 ```
-helm upgrade --install lewindigo-dev ./lewindigo \
-  --namespace lewindigo-dev \
+echo $DOCKER_PASS | docker login --password-stdin -u $DOCKER_USER dhi.io
+```
+
+2. Aller dans le projet source
+
+```
+cd ${PROJECT}
+```
+
+3. Construire l'image
+
+```
+docker build . -t gayasystem/${PROJECT}:latest
+```
+
+### Déployer localement (Terminal 2)
+
+1. Aller dans le dossier des charts
+
+```
+cd helm-charts/charts
+```
+
+2. Déployer l'application sur Docker.
+
+```
+helm upgrade --install ${PROJECT}-dev ./${PROJECT} \
+  --namespace ${PROJECT}-dev \
   --create-namespace \
   --set environment=development
 ```
