@@ -2,4 +2,4 @@
 image:
   repository: gayasystem/refugeslacdemele
 ingress:
-  hostname: "refugeslacdemele.com"
+  hostname: "refugeslacdemele.gayasystem.com"

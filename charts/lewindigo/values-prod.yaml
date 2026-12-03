@@ -1,0 +1,6 @@
+# -- URL des paquets de l'application
+image:
+  repository: gayasystem/lewindigo
+  tag: "v1.0.0"
+ingress:
+  hostname: "lewindigo.org"

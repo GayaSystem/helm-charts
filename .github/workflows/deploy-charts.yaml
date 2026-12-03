@@ -41,27 +41,28 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build packages
         run: |
-          mkdir -p build
-          cd build
+          make RELEASE_NAME=application-tmpl package
+
           APPS=$(find ../charts/* -type d -maxdepth 0)
           for APP in ${APPS}; do
-            helm dependency update ../charts/${APP}
-            helm package ../charts/${APP}
+            if [ ${APP#*/} != application-tmpl ]
+              make RELEASE_NAME=${APP#*/} ENV=prod package
+            fi
           done
 
           TAGS=$(git tag | grep -E -e "-[0-9]+\.[0-9]+\.[0-9]+")
           for TAG in ${TAGS}; do
             APP=$(echo ${TAG} | sed "s/\(.*\)-[0-9]*\.[0-9]*\.[0-9]*/\1/")
             git switch -q --detach ${TAG}
-            helm dependency update ../charts/${APP}
-            helm package ../charts/${APP}
+            make RELEASE_NAME=${APP#*/} ENV=prod package
           done
 
+          cd dist/
           helm repo index .
           cd ..
 
           mkdir -p packages
-          mv build packages/helm-charts
+          mv dist packages/helm-charts
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
