@@ -37,12 +37,12 @@ touch dev/${app}/values.yaml staging/${app}/values.yaml prod/${app}/values.yaml
 > À faire une fois !
 
 1. Installer Docker Client
-2. S'identifier sur Docker Hub
+2. S'identifier sur GitHub avec un token qui a accès en lecture à `ghcr.io`
 
 ```
-DOCKER_USER=...
-read -s DOCKER_PASS \
-echo $DOCKER_PASS | docker login --password-stdin -u $DOCKER_USER dhi.io
+GH_USER=...
+read -s GH_TOKEN \
+echo $GH_TOKEN | docker login --password-stdin -u $GH_USER ghcr.io
 ```
 
 3. Installer Traefik
@@ -72,8 +72,8 @@ helm upgrade --install reverse-proxy traefik/traefik \
 Executer les commandes suivantes dans les 2 terminaux.
 
 ```
-read DOCKER_USER
-read -s DOCKER_PASS
+read GH_USER
+read -s GH_TOKEN
 ```
 
 ### Construire l'image à tester (Terminal 1)
@@ -81,7 +81,7 @@ read -s DOCKER_PASS
 1. S'identifier sur Docker Hub
 
 ```
-echo $DOCKER_PASS | docker login --password-stdin -u $DOCKER_USER dhi.io
+echo $GH_TOKEN | docker login --password-stdin -u $GH_USER dhi.io
 ```
 
 2. Aller dans le projet source
@@ -108,8 +108,16 @@ cd helm-charts
 2. Déployer l'application sur Docker.
 
 ```
-helm upgrade --install ${PROJECT}-dev ./${PROJECT} \
-  --namespace ${PROJECT}-dev \
+helm upgrade \
+  --install ${PROJECT} \
+  ./charts/${PROJECT} \
+  --namespace ${PROJECT} \
   --create-namespace \
+  --values ./charts/${PROJECT}/values-dev.yaml \
   --set environment=development
+```
+
+3. Suppimer l'application.
+```
+helm uninstall ${PROJECT} -n ${PROJECT}
 ```
