@@ -72,8 +72,7 @@ helm upgrade --install reverse-proxy traefik/traefik \
 Executer les commandes suivantes dans les 2 terminaux.
 
 ```
-read PROJECT
-DOCKER_USER=...
+read DOCKER_USER
 read -s DOCKER_PASS
 ```
 
@@ -88,7 +87,8 @@ echo $DOCKER_PASS | docker login --password-stdin -u $DOCKER_USER dhi.io
 2. Aller dans le projet source
 
 ```
-cd ${PROJECT}
+cd [projet]
+PROJECT=$(pwd|sed 's/.*\///')
 ```
 
 3. Construire l'image
@@ -99,10 +99,10 @@ docker build . -t gayasystem/${PROJECT}:latest
 
 ### Déployer localement (Terminal 2)
 
-1. Aller dans le dossier des charts
+1. Aller dans le dossier des charts Helm
 
 ```
-cd helm-charts/charts
+cd helm-charts
 ```
 
 2. Déployer l'application sur Docker.
