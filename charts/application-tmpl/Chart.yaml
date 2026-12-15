@@ -3,7 +3,7 @@ name: application-tmpl
 description: application-tmpl is a library Helm Chart for grouping common logics. This chart is not deployable by itself.
 home: https://github.com/companyinfo/helm-charts/blob/main/charts/helmet
 type: library
-version: "1.0.0"
+version: "2.0.0"
 appVersion: "1.0.0"
 keywords:
   - common
