@@ -45,8 +45,9 @@ jobs:
 
           APPS=$(find charts/* -type d -maxdepth 0)
           for APP in ${APPS}; do
-            if [ ${APP#*/} != application-tmpl ]
-              make RELEASE_NAME=${APP#*/} ENV=prod package
+            APP=${APP#*/}
+            if [ ${APP} != application-tmpl ]; then
+              make RELEASE_NAME=${APP} ENV=prod package
             fi
           done
 
