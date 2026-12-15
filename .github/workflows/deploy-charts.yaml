@@ -40,30 +40,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build packages
-        run: |
-          make RELEASE_NAME=application-tmpl package
-
-          APPS=$(find charts/* -type d -maxdepth 0)
-          for APP in ${APPS}; do
-            APP=${APP#*/}
-            if [ ${APP} != application-tmpl ]; then
-              make RELEASE_NAME=${APP} ENV=prod package
-            fi
-          done
-
-          TAGS=$(git tag | grep -E -e "-[0-9]+\.[0-9]+\.[0-9]+")
-          for TAG in ${TAGS}; do
-            APP=$(echo ${TAG} | sed "s/\(.*\)-[0-9]*\.[0-9]*\.[0-9]*/\1/")
-            git switch -q --detach ${TAG}
-            make RELEASE_NAME=${APP#*/} ENV=prod package
-          done
-
-          cd dist/
-          helm repo index .
-          cd ..
-
-          mkdir -p packages
-          mv dist packages/helm-charts
+        run: .github/workflows/bin/build-packages.sh
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
