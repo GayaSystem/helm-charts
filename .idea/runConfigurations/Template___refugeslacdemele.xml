@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Template : refugeslacdemele" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" folderName="refugeslacdemele">
+    <makefile filename="$PROJECT_DIR$/Makefile" target="template" workingDirectory="" arguments="ENV=dev RELEASE_NAME=refugeslacdemele">
+      <envs />
+    </makefile>
+    <method v="2" />
+  </configuration>
+</component>

@@ -14,8 +14,8 @@ metadata:
 spec:
   chain:
     middlewares:
-      - name: redirect-slash
-      - name: replace-path-regex
+      - name: {{ include "application-tmpl.middleware.redirect" . }}
+      - name: {{ include "application-tmpl.middleware.replace" . }}
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware

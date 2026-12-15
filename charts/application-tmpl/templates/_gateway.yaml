@@ -7,13 +7,13 @@ metadata:
   namespace: {{ include "common.names.namespace" . | quote }}
   labels: {{- include "common.labels.standard" ( dict "customLabels" .Values.commonLabels "context" $ ) | nindent 4 }}
 spec:
-  gatewayClassName: {{ include "common.names.fullname" . }}-class
+  gatewayClassName: {{ .Values.gateway.className | default "reverse-proxy" }}
   listeners:
     - name: http
       protocol: HTTP
       port: 80
-      {{- if .Values.ingress.hostname }}
-      hostname: {{ .Values.ingress.hostname }}
+      {{- with (include "application-tmpl.hostname" .) }}
+      hostname: {{ . }}
       {{- end }}
       allowedRoutes:
         namespaces:

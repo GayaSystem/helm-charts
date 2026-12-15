@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: web-http
+  template:
+    metadata:
+      labels:
+        app: web-http
+    spec:
+      serviceAccountName: {{ .Release.Namespace }}-sa
+      {{- if eq .Values.environment "prod" }}
+      imagePullSecrets:
+        - name: ghcr-auth
+      {{- end }}
+      containers:
+        - name: web-http
+          image: ghcr.io/gayasystem/{{ .Chart.Name }}:{{- if eq .Values.environment "prod" -}}{{ .Chart.AppVersion }}{{- else -}}latest{{- end }}
+          {{- if eq .Values.environment "prod" }}
+          imagePullPolicy: Always
+          {{- else }}
+          imagePullPolicy: Never
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "8Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

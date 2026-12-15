@@ -20,6 +20,9 @@
                   <Item>
                     <option name="path" value="charts/application-tmpl/Chart.yaml" />
                   </Item>
+                  <Item>
+                    <option name="path" value="charts/refugeslacdemele/Chart.yaml" />
+                  </Item>
                 </list>
               </option>
             </SchemaInfo>

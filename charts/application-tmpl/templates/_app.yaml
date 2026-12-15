@@ -1,8 +1,12 @@
 {{- define "application-tmpl.app" -}}
 {{ include "helmet.app" . }}
 
+{{- if .Values.gateway.enabled }}
 {{ include "application-tmpl.httproute" . }}
 
 {{ include "application-tmpl.gateway" . }}
+{{- end }}
+
+{{ include "application-tmpl.middleware" . }}
 
 {{- end }}

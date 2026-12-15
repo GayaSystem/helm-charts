@@ -14,3 +14,5 @@ dependencies:
   - name: helmet
     version: "0.12.0"
     repository: "https://charts.companyinfo.dev"
+    import-values: # <== It is mandatory if you want to import the Helmet default values.
+      - defaults

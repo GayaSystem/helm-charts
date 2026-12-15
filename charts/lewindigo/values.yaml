@@ -4,3 +4,8 @@ image:
   tag: "v1.0.0"
 ingress:
   hostname: "lewindigo.org"
+  path: /
+configMap:
+  data: {}
+middleware:
+  enabled: true

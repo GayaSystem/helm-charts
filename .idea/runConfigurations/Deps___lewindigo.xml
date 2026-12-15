@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Deps : lewindigo" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" folderName="lewindigo">
+    <makefile filename="$PROJECT_DIR$/Makefile" target="deps" workingDirectory="" arguments="ENV=dev RELEASE_NAME=lewindigo">
+      <envs />
+    </makefile>
+    <method v="2" />
+  </configuration>
+</component>

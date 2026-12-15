@@ -1,0 +1,9 @@
+# -- Environnement de déploiement (prod ou dev)
+# -- `prod` utilise la version de l'image de l'application du fichier Chart.yaml
+# -- `dev` utilise la version `latest` de l'image de l'application
+environment: prod
+host:
+  # -- Nom de domaine de l'application ou null pour ne pas gérer le nom de domaine
+  name: "www.refugeslacdemele.com"
+  # -- Chemin de l'URL ou déployer l'application sans le '/' début ni de fin
+  path: ""

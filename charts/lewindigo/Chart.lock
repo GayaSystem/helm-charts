@@ -1,0 +1,6 @@
+dependencies:
+- name: application-tmpl
+  repository: file://../application-tmpl
+  version: 1.0.0
+digest: sha256:7d2dc4c17c5a507171692902e0cdc0f836ef0176163938d230a60721a0f57e75
+generated: "2026-12-04T16:01:29.784523-05:00"

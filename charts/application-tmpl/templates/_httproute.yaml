@@ -9,9 +9,9 @@ metadata:
 spec:
   parentRefs:
     - name: {{ include "common.names.fullname" . }}-gateway
-  {{- if .Values.ingress.hostname }}
+  {{- with (include "application-tmpl.hostname" .) }}
   hostnames:
-    - {{ .Values.ingress.hostname }}
+    - {{ . }}
   {{- end }}
   rules:
     - matches:
