@@ -16,7 +16,7 @@ deps: ## Update chart dependencies
 lint: ## Lint the Helm chart
 	helm lint $(CHART_PATH) -f $(CHART_PATH)/$(VALUES_FILE)
 
-template: ## Render Kubernetes manifests locally
+template: deps ## Render Kubernetes manifests locally
 	helm template $(RELEASE_NAME) $(CHART_PATH) \
 		--namespace $(NAMESPACE) \
 		-f $(CHART_PATH)/$(VALUES_FILE) \
