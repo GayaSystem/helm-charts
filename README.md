@@ -98,7 +98,7 @@ export ns=${PROJECT}-${env}
 3. Construire l'image
 
 ```
-docker build . -t gayasystem/${PROJECT}:latest
+docker build . -t gayasystem/${PROJECT}:local
 ```
 
 ### Déployer localement (Terminal 2)

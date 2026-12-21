@@ -1,11 +1,4 @@
-# -- URL des paquets de l'application
+ingress:
+  hostname: www.lewindigo.org
 image:
   repository: gayasystem/lewindigo
-  tag: "v1.0.0"
-ingress:
-  hostname: "lewindigo.org"
-  path: /
-configMap:
-  data: {}
-middleware:
-  enabled: true
