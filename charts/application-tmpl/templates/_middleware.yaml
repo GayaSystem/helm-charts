@@ -1,5 +1,5 @@
 {{- define "application-tmpl.middleware" -}}
-{{- if .Values.middleware.enabled -}}
+{{- if .Values.middleware.enabled }}
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -14,8 +14,8 @@ metadata:
 spec:
   chain:
     middlewares:
-      - name: {{ include "application-tmpl.middleware.redirect" . }}
-      - name: {{ include "application-tmpl.middleware.replace" . }}
+      - name: redirect-slash
+      - name: replace-path-regex
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware

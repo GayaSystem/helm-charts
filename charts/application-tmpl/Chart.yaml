@@ -4,7 +4,7 @@ description: application-tmpl is a library Helm Chart for grouping common logics
 home: https://github.com/companyinfo/helm-charts/blob/main/charts/helmet
 type: library
 version: "2.0.0"
-appVersion: "1.0.0"
+appVersion: "2.0.0"
 keywords:
   - common
   - helper
@@ -12,7 +12,7 @@ keywords:
   - function
 dependencies:
   - name: helmet
-    version: "0.12.0"
+    version: "0.15.0"
     repository: "https://charts.companyinfo.dev"
     import-values: # <== It is mandatory if you want to import the Helmet default values.
       - defaults
