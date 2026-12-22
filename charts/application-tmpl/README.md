@@ -1,6 +1,6 @@
 # application-tmpl
 
-![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square) ![Type: library](https://img.shields.io/badge/Type-library-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
+![Version: 2.0.1](https://img.shields.io/badge/Version-2.0.1-informational?style=flat-square) ![Type: library](https://img.shields.io/badge/Type-library-informational?style=flat-square) ![AppVersion: 2.0.1](https://img.shields.io/badge/AppVersion-2.0.1-informational?style=flat-square)
 
 application-tmpl is a library Helm Chart for grouping common logics. This chart is not deployable by itself.
 
@@ -73,7 +73,7 @@ application-tmpl is a library Helm Chart for grouping common logics. This chart 
 | exports.defaults.image.repository | string | `""` |  |
 | exports.defaults.image.tag | string | `"latest"` |  |
 | exports.defaults.ingress.annotations."traefik.ingress.kubernetes.io/router.entrypoints" | string | `"web"` |  |
-| exports.defaults.ingress.annotations."traefik.ingress.kubernetes.io/router.middlewares" | string | `"{{ include \"common.names.fullname\" . }}-middleware-chain@kubernetescrd"` |  |
+| exports.defaults.ingress.annotations."traefik.ingress.kubernetes.io/router.middlewares" | string | `"{{ .Release.Namespace }}-middleware-chain@kubernetescrd"` |  |
 | exports.defaults.ingress.apiVersion | string | `""` |  |
 | exports.defaults.ingress.enabled | bool | `true` |  |
 | exports.defaults.ingress.existingSecret | string | `""` |  |
