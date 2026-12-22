@@ -2,11 +2,11 @@ apiVersion: v2
 name: refugeslacdemele
 description: Helm chart de l'application **Refuges du lac Démélé**
 type: application
-version: 2.1.0 # Version du chart
+version: 2.2.0 # Version du chart
 appVersion: "v0.4.0" # Version de l'application
 dependencies:
   - name: application-tmpl
-    version: "2.0.0"
+    version: "2.0.1"
     repository: "file://../application-tmpl"
     import-values: # <== It is mandatory if you want to import the Helmet default values.
       - defaults
