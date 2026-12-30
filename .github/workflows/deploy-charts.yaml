@@ -38,7 +38,7 @@ jobs:
           fetch-depth: 0    # Fetches all history so tags can be resolved
           fetch-tags: true  # Explicitly ensures tags are pulled down
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build packages
         run: .github/workflows/bin/build-packages.sh
       - name: Upload artifact
