@@ -1,6 +1,6 @@
 dependencies:
 - name: helmet
   repository: https://charts.companyinfo.dev
-  version: 0.12.0
-digest: sha256:3562ad9ed9697f012a260a5bb838a746de8b83057b7e3baf6e68aa45c01bf55b
-generated: "2026-12-04T16:01:21.393392-05:00"
+  version: 0.15.0
+digest: sha256:dad4aa56857b644c5e78074a3cb46fd5d194e220b2352e36b2deb4df3e528f7b
+generated: "2026-12-30T09:51:29.287937-05:00"
