@@ -42,7 +42,7 @@ jobs:
       - name: Build packages
         run: .github/workflows/bin/build-packages.sh
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           # Upload builded files
           path: 'packages'
